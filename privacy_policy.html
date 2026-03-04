@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Word Note Lite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── Reset ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ── Light Mode Tokens (default) ── */
+        :root {
+            --bg: #FFFFFF;
+            --surface: #F7F7F8;
+            --divider: #EBEBEB;
+            --text-primary: #111111;
+            --text-secondary: #71717A;
+            --accent: #3B82F6;
+            --accent-bg: #EFF6FF;
+            --danger: #EF4444;
+            --radius: 12px;
+        }
+
+        /* ── Dark Mode Tokens ── */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --surface: #1E1E1E;
+                --divider: #27272A;
+                --text-primary: #F4F4F5;
+                --text-secondary: #A1A1AA;
+                --accent: #60A5FA;
+                --accent-bg: #1E3A8A;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--divider);
+            padding: 0 20px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-bar svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .top-bar h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+        }
+
+        /* ── App Identity Header ── */
+        .app-header {
+            text-align: center;
+            padding: 32px 0 40px;
+        }
+
+        .app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+        }
+
+        .app-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: #FFFFFF;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .app-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .app-header p {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Section Header ── */
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--divider);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .card p,
+        .card li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 6px;
+        }
+
+        .card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* ── Spacer ── */
+        .spacer-sm {
+            height: 12px;
+        }
+
+        .spacer-md {
+            height: 24px;
+        }
+
+        .spacer-lg {
+            height: 40px;
+        }
+
+        /* ── Effective date badge ── */
+        .date-badge {
+            display: inline-block;
+            background: var(--accent-bg);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        /* ── Contact Card ── */
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--divider);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .contact-info .contact-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .contact-info .contact-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-info .contact-value:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 32px 0 24px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .footer p+p {
+            margin-top: 4px;
+            opacity: 0.6;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            height: 1px;
+            background: var(--divider);
+            margin: 4px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Top Bar ── -->
+    <header class="top-bar">
+        <svg viewBox="0 0 24 24">
+            <path d="M15 19l-7-7 7-7" />
+        </svg>
+        <h1>Privacy Policy</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- ── App Header ── -->
+        <div class="app-header">
+            <div class="app-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+            </div>
+            <h2>Word Note Lite</h2>
+            <p>GUNGSA STUDIO</p>
+        </div>
+
+        <span class="date-badge">Effective: March 5, 2026</span>
+
+        <!-- ═══ Introduction ═══ -->
+        <div class="section-label">Introduction</div>
+        <div class="card">
+            <p>
+                Welcome to <strong>Word Note Lite</strong>, developed by <strong>GUNGSA STUDIO</strong>.
+                Your privacy is extremely important to us. This Privacy Policy explains how we handle
+                your information when you use our application.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Data Collection ═══ -->
+        <div class="section-label">Data Collection</div>
+        <div class="card">
+            <h3>We Do Not Collect Personal Data</h3>
+            <p>
+                Word Note Lite is designed with your privacy in mind. We do <strong>not</strong> collect,
+                store, or transmit any personal information or user data to external servers.
+                All your documents and notes are stored <strong>locally on your device only</strong>.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Data Storage ═══ -->
+        <div class="section-label">Data Storage</div>
+        <div class="card">
+            <h3>Local Storage Only</h3>
+            <p>All data created within Word Note Lite is stored exclusively on your device:</p>
+            <div class="spacer-sm"></div>
+            <ul>
+                <li>Documents and text content</li>
+                <li>Application settings and preferences</li>
+                <li>Theme and font size configurations</li>
+                <li>App lock PIN (encrypted locally)</li>
+            </ul>
+            <div class="spacer-sm"></div>
+            <p>
+                We have <strong>no access</strong> to any of your data. If you uninstall the app
+                or clear app data, all locally stored information will be permanently deleted.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Permissions ═══ -->
+        <div class="section-label">Permissions</div>
+        <div class="card">
+            <h3>App Permissions</h3>
+            <p>Word Note Lite may request the following permissions:</p>
+            <div class="spacer-sm"></div>
+            <ul>
+                <li><strong>Storage Access</strong> — To export your documents as .docx files to your device</li>
+            </ul>
+            <div class="spacer-sm"></div>
+            <p>We only request permissions that are essential for the app to function properly. No data is shared
+                externally.</p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Third-Party Services ═══ -->
+        <div class="section-label">Third-Party Services</div>
+        <div class="card">
+            <h3>No Third-Party Tracking</h3>
+            <p>
+                Word Note Lite does <strong>not</strong> integrate any third-party analytics,
+                advertising, or tracking services. We do not use cookies, tracking pixels,
+                or any similar technologies.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Security ═══ -->
+        <div class="section-label">Security</div>
+        <div class="card">
+            <h3>Data Security</h3>
+            <p>
+                We take reasonable measures to ensure the security of your locally stored data.
+                The optional App Lock feature provides an additional layer of protection
+                by requiring a PIN to access the application.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Children's Privacy ═══ -->
+        <div class="section-label">Children's Privacy</div>
+        <div class="card">
+            <p>
+                Word Note Lite does not knowingly collect any personal data from children under
+                the age of 13. Since the app does not collect any data at all, it is
+                safe for users of all ages.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Changes ═══ -->
+        <div class="section-label">Changes to This Policy</div>
+        <div class="card">
+            <p>
+                We may update this Privacy Policy from time to time. Any changes will be posted
+                on this page with the updated effective date. We encourage you to review this
+                Privacy Policy periodically.
+            </p>
+        </div>
+
+        <div class="spacer-lg"></div>
+
+        <!-- ═══ Contact ═══ -->
+        <div class="section-label">Contact Us</div>
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </div>
+            <div class="contact-info">
+                <div class="contact-label">Email</div>
+                <a href="mailto:BOOKINGFORJOB.DEV@GMAIL.COM" class="contact-value">BOOKINGFORJOB.DEV@GMAIL.COM</a>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+            </div>
+            <div class="contact-info">
+                <div class="contact-label">Developer</div>
+                <span class="contact-value" style="cursor:default; color:var(--text-primary);">GUNGSA STUDIO</span>
+            </div>
+        </div>
+
+        <!-- ── Footer ── -->
+        <div class="footer">
+            <p>Word Note Lite v1.0</p>
+            <p>by Gungsa Studio</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
